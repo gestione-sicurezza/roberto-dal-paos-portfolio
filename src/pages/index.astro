@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import { getCollection } from "astro:content";
+
+const servizi = await getCollection("servizi");
+servizi.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Home" description="Roberto Dal Paos — Consulente in Sicurezza sul Lavoro. Formazione, Gestione Scadenze e Piani Finanziati per la tua azienda.">
+  <section class="relative min-h-[85vh] flex items-center">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1920&q=80"
+        alt="Consulente sicurezza sul lavoro"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/60 dark:from-dark-bg/95 dark:via-dark-bg/80 dark:to-dark-bg/60"></div>
+    </div>
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full py-20">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold uppercase tracking-widest text-primary mb-4">Consulente in Sicurezza sul Lavoro</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-neutral-900 dark:text-text-dark leading-tight mb-6">
+          Roberto <span class="text-primary">Dal Paos</span>
+        </h1>
+        <p class="text-lg text-neutral-700 dark:text-text-dark-secondary leading-relaxed mb-8">
+          Ogni azienda ha esigenze diverse. Per questo offro un supporto completo che copre tutti gli aspetti della sicurezza sul lavoro: formazione, gestione scadenze e accesso ai piani finanziati.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="/contatti" class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-text-on-primary hover:bg-primary-hover transition-all duration-200 cursor-pointer">
+            Contattami
+            <svg class="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="/servizi" class="inline-flex items-center justify-center rounded-lg border-2 border-primary px-6 py-3 text-sm font-semibold text-primary hover:bg-primary-light dark:hover:bg-primary/20 transition-all duration-200 cursor-pointer">
+            Scopri i Servizi
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white dark:bg-dark-bg">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-text-dark mb-4">I Miei Servizi</h2>
+        <p class="text-lg text-neutral-700 dark:text-text-dark-secondary max-w-2xl mx-auto">
+          Dalla formazione obbligatoria alla gestione completa degli adempimenti, ogni servizio è pensato per la tua tranquillità.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {servizi.map((s) => (
+          <ServiceCard
+            title={s.data.title}
+            description={s.data.description}
+            image={s.data.image}
+            href={`/servizi/${s.id.replace(/\.md$/, "")}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-neutral-50 dark:bg-dark-surface">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-text-dark mb-4">Perché Scegliermi</h2>
+        <p class="text-lg text-neutral-700 dark:text-text-dark-secondary max-w-2xl mx-auto">
+          Competenza, esperienza e un approccio personalizzato per ogni azienda.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-6">
+          <div class="text-4xl font-bold text-primary mb-2">15+</div>
+          <div class="text-sm font-semibold text-neutral-900 dark:text-text-dark mb-2">Anni di Esperienza</div>
+          <p class="text-sm text-neutral-700 dark:text-text-dark-secondary">Oltre quindici anni nel settore della sicurezza sul lavoro al servizio delle imprese.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-4xl font-bold text-primary mb-2">300+</div>
+          <div class="text-sm font-semibold text-neutral-900 dark:text-text-dark mb-2">Aziende Seguite</div>
+          <p class="text-sm text-neutral-700 dark:text-text-dark-secondary">Centinaia di imprese hanno scelto il mio supporto per la conformità e la formazione.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="text-4xl font-bold text-primary mb-2">100%</div>
+          <div class="text-sm font-semibold text-neutral-900 dark:text-text-dark mb-2">Clienti Soddisfatti</div>
+          <p class="text-sm text-neutral-700 dark:text-text-dark-secondary">Un rapporto di fiducia costruito su competenza, affidabilità e risultati concreti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-primary">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-text-on-primary mb-4">Pronto a Metterti in Regola?</h2>
+      <p class="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
+        Contattami per un primo colloquio conoscitivo senza impegno. Ti aiuto a fare chiarezza sulla situazione della tua azienda.
+      </p>
+      <a href="/contatti" class="inline-flex items-center justify-center rounded-lg bg-secondary px-6 py-3 text-sm font-semibold text-neutral-900 hover:bg-secondary-hover transition-all duration-200 cursor-pointer">
+        Richiedi un Colloquio
+        <svg class="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

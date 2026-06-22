@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import { getCollection } from "astro:content";
+
+const servizi = await getCollection("servizi");
+servizi.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Servizi" description="Formazione, Gestione Scadenze e Piani Finanziati: tutti i servizi di Roberto Dal Paos per la sicurezza sul lavoro.">
+  <section class="pt-24 pb-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h1 class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-text-dark mb-4">I Miei Servizi</h1>
+        <p class="text-lg text-neutral-700 dark:text-text-dark-secondary max-w-2xl mx-auto">
+          Un supporto completo per la sicurezza della tua azienda, dalla formazione alla gestione degli adempimenti.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {servizi.map((s) => (
+          <ServiceCard
+            title={s.data.title}
+            description={s.data.description}
+            icon={s.data.icon}
+            image={s.data.image}
+            href={`/servizi/${s.id.replace(/\.md$/, "")}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

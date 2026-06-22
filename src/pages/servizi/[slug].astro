@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const servizi = await getCollection("servizi");
+  return servizi.map((s) => {
+    const slug = s.id.replace(/\.md$/, "");
+    return {
+      params: { slug },
+      props: { servizio: s },
+    };
+  });
+}
+
+const { servizio } = Astro.props;
+const { Content } = await render(servizio);
+---
+
+<BaseLayout title={servizio.data.title} description={servizio.data.description}>
+  <section class="pt-24 pb-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <a href="/servizi" class="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary-hover transition-colors duration-200 mb-8">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m7 7l-7-7 7-7"/></svg>
+        Torna ai Servizi
+      </a>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-text-dark mb-8">{servizio.data.title}</h1>
+
+      <div class="prose prose-neutral dark:prose-invert max-w-none">
+        <Content />
+      </div>
+
+      <div class="mt-12 text-center border-t border-neutral-200 dark:border-dark-border pt-12">
+        <h2 class="text-xl font-bold text-neutral-900 dark:text-text-dark mb-4">Hai bisogno di aiuto?</h2>
+        <p class="text-neutral-700 dark:text-text-dark-secondary mb-6">Contattami per un primo colloquio conoscitivo senza impegno.</p>
+        <a href="/contatti" class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-text-on-primary hover:bg-primary-hover transition-all duration-200 cursor-pointer">
+          Richiedi Informazioni
+          <svg class="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

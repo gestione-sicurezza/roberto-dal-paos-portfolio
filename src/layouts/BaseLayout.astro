@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+import NavBar from "../components/NavBar.astro";
+import Footer from "../components/Footer.astro";
+
+export interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title} — Roberto Dal Paos</title>
+    <script>
+      (function() {
+        const stored = localStorage.getItem("dark-mode");
+        const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored === "true" || (stored === null && prefers)) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+  </head>
+  <body class="font-sans text-text-primary dark:text-text-dark bg-white dark:bg-dark-bg antialiased">
+    <NavBar />
+    <main class="min-h-screen">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

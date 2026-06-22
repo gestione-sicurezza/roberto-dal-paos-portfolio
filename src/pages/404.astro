@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="404 — Pagina non trovata" description="La pagina che cerchi non esiste.">
+  <section class="min-h-[80vh] flex items-center justify-center">
+    <div class="text-center px-4">
+      <div class="text-8xl font-bold text-primary/20 mb-4">404</div>
+      <h1 class="text-3xl font-bold text-neutral-900 dark:text-text-dark mb-4">Pagina non trovata</h1>
+      <p class="text-lg text-neutral-700 dark:text-text-dark-secondary mb-8 max-w-md mx-auto">
+        La pagina che stai cercando non esiste o è stata spostata.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/" class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-text-on-primary hover:bg-primary-hover transition-all duration-200 cursor-pointer">
+          Torna alla Home
+        </a>
+        <a href="/contatti" class="inline-flex items-center justify-center rounded-lg border-2 border-primary px-6 py-3 text-sm font-semibold text-primary hover:bg-primary-light dark:hover:bg-primary/20 transition-all duration-200 cursor-pointer">
+          Contattami
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

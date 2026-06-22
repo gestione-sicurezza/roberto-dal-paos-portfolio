@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #1B5E20;
+  --color-primary-hover: #2E7D32;
+  --color-primary-light: #E8F5E9;
+  --color-secondary: #FF8F00;
+  --color-secondary-hover: #FFA726;
+  --color-neutral-50: #FAFAFA;
+  --color-neutral-100: #F5F5F5;
+  --color-neutral-200: #EEEEEE;
+  --color-neutral-300: #E0E0E0;
+  --color-neutral-500: #9E9E9E;
+  --color-neutral-700: #616161;
+  --color-neutral-900: #212121;
+  --color-dark-bg: #121212;
+  --color-dark-surface: #1E1E1E;
+  --color-dark-border: #333333;
+  --color-text-primary: #212121;
+  --color-text-secondary: #616161;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-dark: #E0E0E0;
+  --color-text-dark-secondary: #9E9E9E;
+  --color-success: #2E7D32;
+  --color-error: #C62828;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark .prose {
+  --tw-prose-body: #E0E0E0;
+  --tw-prose-headings: #E0E0E0;
+  --tw-prose-links: #4CAF50;
+  --tw-prose-bold: #E0E0E0;
+  --tw-prose-counters: #9E9E9E;
+  --tw-prose-bullets: #9E9E9E;
+  --tw-prose-hr: #333333;
+  --tw-prose-quotes: #E0E0E0;
+  --tw-prose-code: #E0E0E0;
+}

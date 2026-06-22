@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Chi Sono" description="Scopri chi è Roberto Dal Paos: esperienza, certificazioni e passione per la sicurezza sul lavoro.">
+  <section class="pt-24 pb-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="md:col-span-1">
+          <div class="sticky top-24">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80"
+              alt="Roberto Dal Paos — Consulente Sicurezza sul Lavoro"
+              class="h-64 w-64 rounded-2xl object-cover shadow-lg mx-auto"
+            />
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <h1 class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-text-dark mb-6">Chi Sono</h1>
+
+          <div class="prose prose-neutral dark:prose-invert max-w-none">
+            <p class="text-lg text-neutral-700 dark:text-text-dark-secondary leading-relaxed mb-6">
+              Mi chiamo <strong>Roberto Dal Paos</strong> e sono un consulente in sicurezza sul lavoro con oltre 15 anni di esperienza. Ho iniziato il mio percorso nel mondo della prevenzione e della protezione animato dalla convinzione che la sicurezza non sia solo un obbligo normativo, ma un valore fondamentale per ogni realtà produttiva.
+            </p>
+
+            <p class="text-lg text-neutral-700 dark:text-text-dark-secondary leading-relaxed mb-6">
+              Nel corso degli anni ho affiancato più di 300 aziende, dalle piccole imprese artigiane alle medie realtà industriali, supportandole nella gestione completa degli adempimenti in materia di salute e sicurezza nei luoghi di lavoro.
+            </p>
+
+            <p class="text-lg text-neutral-700 dark:text-text-dark-secondary leading-relaxed mb-8">
+              Il mio approccio si basa sull'ascolto delle esigenze specifiche di ogni cliente. Ogni azienda è unica, e per questo ogni soluzione va costruita su misura. Non credo nei pacchetti standard: credo nel dialogo, nella formazione continua e nella costruzione di un rapporto di fiducia che dura nel tempo.
+            </p>
+          </div>
+
+          <h2 class="text-2xl font-bold text-neutral-900 dark:text-text-dark mb-6">Certificazioni</h2>
+
+          <div class="space-y-4 mb-8">
+            <div class="rounded-xl border border-neutral-200 dark:border-dark-border bg-white dark:bg-dark-surface p-5">
+              <h3 class="font-semibold text-neutral-900 dark:text-text-dark">RSPP — Responsabile Servizio Prevenzione e Protezione</h3>
+              <p class="text-sm text-neutral-700 dark:text-text-dark-secondary mt-1">Abilitazione completa per rischio alto (D.Lgs. 81/08)</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 dark:border-dark-border bg-white dark:bg-dark-surface p-5">
+              <h3 class="font-semibold text-neutral-900 dark:text-text-dark">Formatore per la Sicurezza</h3>
+              <p class="text-sm text-neutral-700 dark:text-text-dark-secondary mt-1">Abilitazione alla docenza in materia di salute e sicurezza (D.I. 06/03/2013)</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 dark:border-dark-border bg-white dark:bg-dark-surface p-5">
+              <h3 class="font-semibold text-neutral-900 dark:text-text-dark">Auditor Sistemi di Gestione</h3>
+              <p class="text-sm text-neutral-700 dark:text-text-dark-secondary mt-1">Certificazione per audit interni ISO 45001</p>
+            </div>
+            <div class="rounded-xl border border-neutral-200 dark:border-dark-border bg-white dark:bg-dark-surface p-5">
+              <h3 class="font-semibold text-neutral-900 dark:text-text-dark">Consulente Fondi Interprofessionali</h3>
+              <p class="text-sm text-neutral-700 dark:text-text-dark-secondary mt-1">Esperienza nella progettazione e rendicontazione piani formativi finanziati</p>
+            </div>
+          </div>
+
+          <h2 class="text-2xl font-bold text-neutral-900 dark:text-text-dark mb-6">Numeri che Parlano</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <div class="rounded-xl bg-primary-light dark:bg-primary/20 p-5 text-center">
+              <div class="text-3xl font-bold text-primary">15+</div>
+              <div class="text-sm font-medium text-neutral-700 dark:text-text-dark-secondary mt-1">Anni di Esperienza</div>
+            </div>
+            <div class="rounded-xl bg-primary-light dark:bg-primary/20 p-5 text-center">
+              <div class="text-3xl font-bold text-primary">300+</div>
+              <div class="text-sm font-medium text-neutral-700 dark:text-text-dark-secondary mt-1">Aziende Seguite</div>
+            </div>
+            <div class="rounded-xl bg-primary-light dark:bg-primary/20 p-5 text-center">
+              <div class="text-3xl font-bold text-primary">100+</div>
+              <div class="text-sm font-medium text-neutral-700 dark:text-text-dark-secondary mt-1">Corsi Erogati</div>
+            </div>
+          </div>
+
+          <div class="text-center mt-12">
+            <a href="/contatti" class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-text-on-primary hover:bg-primary-hover transition-all duration-200 cursor-pointer">
+              Contattami per un Colloquio
+              <svg class="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  href: string;
+}
+
+const { title, description, image, href } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group block rounded-xl border border-neutral-200 dark:border-dark-border bg-white dark:bg-dark-surface shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden"
+>
+  {
+    image && (
+      <div class="aspect-[16/9] overflow-hidden">
+        <img
+          src={image}
+          alt={title}
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        />
+      </div>
+    )
+  }
+  <div class="p-6">
+    <h3 class="text-lg font-semibold text-neutral-900 dark:text-text-dark mb-2">{title}</h3>
+    <p class="text-sm text-neutral-700 dark:text-text-dark-secondary leading-relaxed mb-4">{description}</p>
+    <span class="inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:text-primary-hover transition-colors duration-200">
+      Scopri di più
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </span>
+  </div>
+</a>

@@ -1,0 +1,97 @@
+---
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-dark-surface/90 backdrop-blur-md border-b border-neutral-200 dark:border-dark-border">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <a href="/" class="text-lg font-bold text-primary hover:text-primary-hover transition-colors duration-200">
+        Roberto Dal Paos
+      </a>
+
+      <div class="flex items-center gap-1 md:gap-4">
+        <div class="hidden md:flex md:items-center md:gap-6">
+          <a href="/" class="text-sm font-medium text-neutral-700 dark:text-text-dark-secondary hover:text-primary dark:hover:text-primary transition-colors duration-200">Home</a>
+          <a href="/chi-sono" class="text-sm font-medium text-neutral-700 dark:text-text-dark-secondary hover:text-primary dark:hover:text-primary transition-colors duration-200">Chi Sono</a>
+          <div class="group relative">
+            <button class="flex items-center gap-1 text-sm font-medium text-neutral-700 dark:text-text-dark-secondary hover:text-primary dark:hover:text-primary transition-colors duration-200 cursor-pointer">
+              Servizi
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 absolute top-full left-0 mt-1 w-56 rounded-lg border border-neutral-200 dark:border-dark-border bg-white dark:bg-dark-surface p-2 shadow-lg transition-all duration-200">
+              <a href="/servizi" class="block rounded-md px-3 py-2 text-sm text-neutral-700 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">Tutti i Servizi</a>
+              <a href="/servizi/formazione" class="block rounded-md px-3 py-2 text-sm text-neutral-700 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">Formazione</a>
+              <a href="/servizi/gestione-scadenze" class="block rounded-md px-3 py-2 text-sm text-neutral-700 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">Gestione Scadenze</a>
+              <a href="/servizi/piani-finanziati" class="block rounded-md px-3 py-2 text-sm text-neutral-700 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">Piani Finanziati</a>
+            </div>
+          </div>
+          <a href="/blog" class="text-sm font-medium text-neutral-700 dark:text-text-dark-secondary hover:text-primary dark:hover:text-primary transition-colors duration-200">Blog</a>
+          <a href="/contatti" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-text-on-primary hover:bg-primary-hover transition-all duration-200 cursor-pointer">Contattami</a>
+        </div>
+
+        <button id="dark-toggle" class="rounded-lg p-2 text-neutral-700 dark:text-text-dark-secondary hover:bg-neutral-100 dark:hover:bg-dark-border transition-colors duration-200 cursor-pointer" aria-label="Attiva/Disattiva modalità scura">
+          <svg id="sun-icon" class="h-5 w-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moon-icon" class="h-5 w-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+
+        <button id="menu-toggle" class="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-neutral-700 dark:text-text-dark-secondary hover:bg-neutral-100 dark:hover:bg-dark-border transition-colors duration-200 cursor-pointer" aria-label="Apri menu">
+          <svg id="menu-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-50 bg-white dark:bg-dark-bg">
+    <div class="flex items-center justify-between border-b border-neutral-200 dark:border-dark-border px-4 h-16">
+      <span class="text-lg font-bold text-primary">Roberto Dal Paos</span>
+      <div class="flex items-center gap-2">
+        <button id="dark-toggle-mobile" class="rounded-lg p-2 text-neutral-700 dark:text-text-dark-secondary hover:bg-neutral-100 dark:hover:bg-dark-border transition-colors duration-200 cursor-pointer" aria-label="Attiva/Disattiva modalità scura">
+          <svg class="h-5 w-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="h-5 w-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button id="menu-close" class="inline-flex items-center justify-center rounded-lg p-2 text-neutral-700 dark:text-text-dark-secondary hover:bg-neutral-100 dark:hover:bg-dark-border transition-colors duration-200 cursor-pointer" aria-label="Chiudi menu">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-2 px-4 pt-8">
+      <a href="/" class="rounded-lg px-4 py-3 text-lg font-medium text-neutral-700 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">Home</a>
+      <a href="/chi-sono" class="rounded-lg px-4 py-3 text-lg font-medium text-neutral-700 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">Chi Sono</a>
+      <a href="/servizi" class="rounded-lg px-4 py-3 text-lg font-medium text-neutral-700 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">Servizi</a>
+      <a href="/servizi/formazione" class="ml-4 rounded-lg px-4 py-2 text-base text-neutral-500 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">— Formazione</a>
+      <a href="/servizi/gestione-scadenze" class="ml-4 rounded-lg px-4 py-2 text-base text-neutral-500 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">— Gestione Scadenze</a>
+      <a href="/servizi/piani-finanziati" class="ml-4 rounded-lg px-4 py-2 text-base text-neutral-500 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">— Piani Finanziati</a>
+      <a href="/blog" class="rounded-lg px-4 py-3 text-lg font-medium text-neutral-700 dark:text-text-dark-secondary hover:bg-primary-light dark:hover:bg-primary/20 hover:text-primary transition-colors duration-200">Blog</a>
+      <a href="/contatti" class="mt-4 rounded-lg bg-primary px-4 py-3 text-center text-lg font-semibold text-text-on-primary hover:bg-primary-hover transition-all duration-200">Contattami</a>
+    </nav>
+  </div>
+</nav>
+
+<script>
+  function toggleDark() {
+    const html = document.documentElement;
+    const isDark = html.classList.toggle("dark");
+    localStorage.setItem("dark-mode", isDark);
+  }
+
+  const toggle = document.getElementById("menu-toggle");
+  const close = document.getElementById("menu-close");
+  const menu = document.getElementById("mobile-menu");
+
+  document.getElementById("dark-toggle")?.addEventListener("click", toggleDark);
+  document.getElementById("dark-toggle-mobile")?.addEventListener("click", toggleDark);
+
+  if (toggle && close && menu) {
+    toggle.addEventListener("click", () => {
+      menu.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    });
+    close.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      document.body.style.overflow = "";
+    });
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.classList.add("hidden");
+        document.body.style.overflow = "";
+      });
+    });
+  }
+</script>
